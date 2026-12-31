@@ -9,7 +9,7 @@ const score = d => (X.wins(d).length ? 'Bingó, ' : '') + X.pts(d) + ' stig';
 
 /* ---------- your face ---------- */
 let fk = '', had = 0;
-function mine() { const me = X.me, b = $('bar'); if (!me) { $('myf')?.remove(); fk = ''; return; }
+function mine() { const me = X.me, b = $('bar'); if (me?.bingo && !X.wins(me).length) { me.bingo = 0; me.rev = Math.max(me.rev + 1, X.now()); X.store.set(X.room + ':me', me); X.send(me); } if (!me) { $('myf')?.remove(); fk = ''; return; }
   const k = me.id + me.av + me.name, c = X.count(me); if (k !== fk || !$('myf')) { $('myf')?.remove(); const f = face(me, 'live', 'button'); f.type = 'button'; f.id = 'myf'; f.setAttribute('aria-label', me.name + ', sjá stöðuna'); f.onclick = () => { AV.shout(f, 700); X.openRank(); }; b.prepend(f); fk = k; had = c; }
   if (c > had) { const f = $('myf'); AV.shout(f, 900); if (!S.calm) f.animate([{ transform: 'none' }, { transform: 'translateY(-12px) rotate(-8deg)', offset: .3 }, { transform: 'rotate(5deg)', offset: .6 }, { transform: 'none' }], { duration: 620, easing: 'ease-in-out' }); } had = c; }
 

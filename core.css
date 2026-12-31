@@ -120,3 +120,4 @@ dialog::backdrop{background:rgba(0,0,0,var(--dim,.5))}
 #layer #cheat #wall button:nth-child(n){flex:none;min-height:34px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;font:400 14.5px/34px -apple-system,system-ui,sans-serif;letter-spacing:0;text-transform:none;text-decoration:none;color:var(--sheet-ink);opacity:.72}
 #layer #cheat #wall button.used:nth-child(n){opacity:.25}
 #gok:disabled{opacity:1;filter:grayscale(1);color:transparent;pointer-events:none;visibility:hidden}
+#lost[hidden]{display:block;visibility:hidden}

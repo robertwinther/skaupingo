@@ -52,7 +52,7 @@ function flip(b, on, { spring, sfx }) {
 let nb = null, nt = 0;
 function dismiss(now) { clearTimeout(nt); const n = nb; nb = null; if (!n) return; if (now || calm) return n.remove(); const y = getComputedStyle(n).transform; n.animate([{ transform: y }, { transform: 'translateY(-160%) scale(.94)' }], { duration: 260, easing: 'cubic-bezier(.4,0,.8,.5)', fill: 'forwards' }).finished.then(() => n.remove(), () => n.remove()); }
 function banner(host, spring) {
-  dismiss(true); const n = nb = document.createElement('div'); n.className = 'io-nb'; n.setAttribute('aria-hidden', 'true'); n.innerHTML = `${icon}<span><b>Bingó</b><i>Fjórir í röð</i></span><time>núna</time>`; host.append(n);
+  dismiss(true); const n = nb = document.createElement('div'); n.className = 'io-nb'; n.setAttribute('aria-hidden', 'true'); n.innerHTML = `${icon}<span><b>Bingó</b><i>Heil lína</i></span><time>núna</time>`; host.append(n);
   let y0 = null, y = 0; const mv = v => { n.style.transform = `translateY(${v > 0 ? Math.sqrt(v) * 2.4 : v}px)`; };
   n.onpointerdown = e => { e.stopPropagation(); y0 = e.clientY; y = 0; clearTimeout(nt); n.getAnimations().forEach(a => a.cancel()); n.setPointerCapture(e.pointerId); }; n.onpointermove = e => { if (y0 != null) mv(y = e.clientY - y0); };
   n.onpointerup = n.onpointercancel = () => { if (y0 == null) return; y0 = null; if (y < 6) return dismiss(); const f = n.style.transform; n.style.transform = ''; spring(n, [{ transform: f }, { transform: 'none' }], { stiffness: 320, damping: 24 }); nt = setTimeout(dismiss, 1800); };

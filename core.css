@@ -76,11 +76,6 @@ dialog::backdrop{background:rgba(0,0,0,var(--dim,.5))}
 #ch,#chp,#share p{font-size:15px;color:var(--sheet-dim);text-align:center}
 #rl{counter-reset:n}#rl li{counter-increment:n;padding:9px 0 9px 40px;position:relative;border-bottom:1px solid var(--line);font-size:16px}#rl li:last-child{border:0}
 #rl li::before{content:counter(n);position:absolute;left:4px;top:7px;font-family:var(--fd);font-size:24px;line-height:1.1}
-#wall{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:center;align-items:center;padding-bottom:8px}
-#wall button{min-height:38px;font-weight:700;font-size:15px;color:var(--sheet-ink)}
-#wall button:nth-child(5n+1){font-family:var(--fd);font-weight:400;font-size:24px}
-#wall button:nth-child(7n+3){font-size:18px;font-weight:800}
-#wall button.used{opacity:.32;text-decoration:line-through}
 #who{display:grid;gap:8px}#who button{min-height:54px;border-radius:var(--r);background:var(--line);font-size:18px;font-weight:700}
 #slist{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px;padding:6px 6px 8px;touch-action:pan-y}
 .sc{display:grid;gap:8px;justify-items:center;font-weight:700;font-size:15px;min-width:0}
@@ -110,13 +105,17 @@ dialog::backdrop{background:rgba(0,0,0,var(--dim,.5))}
 @media (max-height:560px){#stage[data-practice] .logo{visibility:hidden}}
 #styles .in{touch-action:pan-y;max-height:78dvh}
 /* characters */
-.faces{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}.faces .fc{width:100%;padding:0;border:0;min-width:0;transition:opacity .2s,transform .35s cubic-bezier(.2,.9,.3,1.5),box-shadow .2s}
-.faces.one .fc:not(.on){opacity:.62}.faces .fc.on{transform:scale(1.14);box-shadow:0 0 0 3px #fff,0 0 0 6px #161214;z-index:2}
-#menu .faces{grid-template-columns:repeat(7,1fr);margin:4px 0 14px}#mfaces[hidden]{display:none}
-@media (max-height:760px){#join .faces{grid-template-columns:repeat(7,1fr);gap:6px 5px;margin:10px -8px}#join .faces .fc.on{transform:scale(1.3)}}
-@media (max-height:600px){#join .faces{margin:6px -8px;gap:4px 5px}}
+.faces{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:12px 6px 8px}.faces .fc{width:100%;padding:0;border:0;min-width:0;transition:opacity .2s,transform .35s cubic-bezier(.2,.9,.3,1.5),box-shadow .2s}
+.faces.one .fc:not(.on){opacity:.82}.faces .fc.on{transform:scale(1.07);box-shadow:0 0 0 3px #fff,0 0 0 6px #161214;z-index:2}
 .fr{width:40px;margin:-4px 0;align-self:center}[data-t=ios] .fr,[data-t=sviss] .fr{margin-right:10px}.fb{display:inline-block!important;width:30px;margin:-6px 8px -6px 0;vertical-align:middle}
 #pface{position:absolute;z-index:6;width:var(--fw,30vw);max-width:170px;left:var(--fx,6px);top:var(--fy,78%);opacity:0;pointer-events:none;background:none}#pface.up{opacity:1}
-[data-t=ios] #join .faces{margin:12px 14px}
 .tint{position:fixed;left:0;width:100%;height:12px;z-index:60;pointer-events:none}
 [data-t=bylgja] #pface{--fw:27vw;--fx:4vw;--fy:20%}[data-t=sviss] #pface{--fw:34vw;--fx:58vw;--fy:24%}[data-t=stimpill] #pface{--fw:36vw;--fx:32vw;--fy:74%}[data-t=plakat] #pface{--fw:30vw;--fx:35vw;--fy:37%}[data-t=ios] #pface{--fw:46vw;--fx:27vw;--fy:32%}[data-t=midi] #pface{--fw:29vw;--fx:35vw;--fy:81%}[data-t=tafla] #pface{--fw:27vw;--fx:36.5vw;--fy:84%}[data-t=groovy] #pface{--fw:36vw;--fx:32vw;--fy:79%}[data-t=stjornur] #pface{--fw:36vw;--fx:32vw;--fy:81%}[data-t=flugeldar] #pface{--fw:34vw;--fx:33vw;--fy:69%}[data-t=sjonvarp] #pface{--fw:27vw;--fx:31vw;--fy:17%}
+#mug .in{max-height:88dvh}#mug #gok{position:sticky;bottom:0;z-index:3;box-shadow:0 0 0 8px var(--sheet),0 26px 0 8px var(--sheet)!important}
+/* hint sheet: one size, one weight, quiet */
+#hintb{justify-self:center;min-height:40px;margin:-4px 0 -8px;padding:0 14px;font:400 14px/1 -apple-system,system-ui,sans-serif;color:inherit;opacity:.55}
+#layer #cht{font:400 13px/1.3 -apple-system,system-ui,sans-serif;letter-spacing:0;text-transform:none;text-shadow:none;text-align:left;color:var(--sheet-ink);opacity:.5;transform:none;-webkit-text-stroke:0;margin:0}
+#layer #cheat .in{max-height:92dvh}
+#layer #wall{display:flex;flex-wrap:wrap;gap:0 14px;justify-content:flex-start;align-items:baseline;padding-bottom:12px}
+#layer #cheat #wall button:nth-child(n){flex:none;min-height:34px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;font:400 14.5px/34px -apple-system,system-ui,sans-serif;letter-spacing:0;text-transform:none;text-decoration:none;color:var(--sheet-ink);opacity:.72}
+#layer #cheat #wall button.used:nth-child(n){opacity:.25}

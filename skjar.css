@@ -1,0 +1,40 @@
+/* big screen: a race. Ink outlines and flat colour, like the characters */
+body{background:#f4502f!important}#stage,.tint,#layer>dialog:not(#jd){visibility:hidden!important}#layer>dialog:not([open]){display:none}
+#fx{z-index:300!important}
+#bd{position:fixed;inset:0;z-index:100;background:#f4502f;color:#161214;font-family:'Sofia Sans Condensed',system-ui,sans-serif;font-weight:700;display:flex;flex-direction:column;overflow:hidden;padding:calc(1.6vmin + env(safe-area-inset-top)) calc(2.4vmin + env(safe-area-inset-right)) calc(1.6vmin + env(safe-area-inset-bottom)) calc(2.4vmin + env(safe-area-inset-left));gap:1.4vmin;user-select:none;-webkit-user-select:none}
+#bd [hidden]{display:none!important}
+#bh{display:flex;align-items:center;gap:2vmin;flex:none;min-height:44px}
+#bh h1{margin:0;font:800 clamp(34px,8.4vmin,92px)/.86 'Sofia Sans Extra Condensed','Sofia Sans Condensed',system-ui,sans-serif;color:#fff;letter-spacing:-.005em}
+#bn{flex:1;min-width:0;text-align:right;font-size:clamp(17px,3.5vmin,38px);line-height:1.1;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#bn b{font-weight:800;color:#fff}
+#bd button,#jd button{font:700 18px/1 'Sofia Sans Condensed',system-ui,sans-serif;color:inherit;border-radius:0;cursor:pointer}
+#be{flex:none;min-height:46px;padding:0 18px;border:0;background:#161214;color:#fff!important}
+#bl{flex:1;position:relative;min-height:0}
+.ln{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;height:var(--h);transition:transform .8s cubic-bezier(.3,1.35,.45,1);font-size:calc(var(--h)*.4)}
+.ln .pl{flex:none;width:1.5em;font:800 1.5em/1 'Sofia Sans Extra Condensed',system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.ln .tr{flex:1;position:relative;height:100%;--x:calc(var(--p)*(100% - var(--res)))}
+.ln .br{position:absolute;left:0;top:21%;height:58%;width:calc(var(--x) + var(--h)*.5);background:var(--b);border:max(2.5px,calc(var(--h)*.045)) solid #161214;box-sizing:border-box;transition:width .8s cubic-bezier(.3,1.35,.45,1)}
+.ln .br::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/var(--n) - 2px),rgba(22,18,20,.28) calc(100%/var(--n) - 2px) calc(100%/var(--n)))}
+.ln.z .br::before{display:none}
+.ln .hd{position:absolute;top:-6%;height:112%;aspect-ratio:200/220;left:var(--x);transition:left .8s cubic-bezier(.3,1.35,.45,1);z-index:2}
+.ln .hd .fc{width:100%;height:100%;background:none;border-radius:0;aspect-ratio:auto}.ln .hd .fc>.av{left:0;top:0;width:100%;height:100%}.ln .hd .fc.lt{border-radius:50%;background:var(--b);border:max(2.5px,calc(var(--h)*.045)) solid #161214;box-sizing:border-box;height:84%;margin-top:9%;aspect-ratio:1;width:auto;font-size:1.1em}
+.ln .nm{position:absolute;top:0;bottom:0;left:calc(var(--x) + var(--h)*1.06);right:0;display:flex;align-items:center;gap:.4em;white-space:nowrap;transition:left .8s cubic-bezier(.3,1.35,.45,1);z-index:1}
+.ln .nm b{font-weight:800;overflow:hidden;text-overflow:ellipsis}.ln .nm i{font:800 1.45em/1 'Sofia Sans Extra Condensed',system-ui,sans-serif;font-style:normal;color:#fff}.ln .nm u{text-decoration:none;font-size:.6em;background:#fff;padding:.25em .5em;border:2.5px solid #161214;flex:none}.ln.w .nm u{background:#161214;color:#ffd23f}
+.ln .say{position:absolute;left:calc(var(--x) + var(--h)*1.12);top:12%;height:76%;display:flex;align-items:center;padding:0 .6em;background:#fff;border:max(2.5px,calc(var(--h)*.045)) solid #161214;z-index:3;white-space:nowrap;font-weight:800;transform-origin:0 60%;max-width:calc(100% - var(--x) - var(--h)*1.2);overflow:hidden;box-sizing:border-box}
+.ln.sp .nm{visibility:hidden}.ln.one .hd{animation:jit .32s linear infinite}@keyframes jit{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-2%)}}
+/* before the show */
+#lb{flex:1;min-height:0;display:flex;gap:3vmin}#lg{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--c),1fr);grid-auto-rows:1fr;gap:1.4vmin;align-content:center}
+#lg>div{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:0;text-align:center;font-size:clamp(15px,2.7vmin,30px);line-height:1.05}#lg .rg{height:min(68%,var(--fz));aspect-ratio:1;border-radius:50%;padding:5px;background:conic-gradient(#161214 calc(var(--p)*1%),rgba(22,18,20,.2) 0);box-sizing:border-box;margin-bottom:.35em;flex:0 1 auto;min-height:0}#lg .rg .fc{width:100%;height:100%}#lg .fc.lt{font-size:calc(var(--fz)*.4)}#lg b{font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#lg span.s{font-size:.78em;color:#fff}
+#qb{flex:none;align-self:center;width:min(27vw,42vh);background:#fff;border:4px solid #161214;padding:14px;text-align:center;font-size:clamp(15px,2.4vmin,26px);line-height:1.1}#qb svg{display:block;width:100%;height:auto;margin-bottom:10px}
+@media (orientation:portrait){#bh{flex-wrap:wrap;row-gap:4px}#bh h1{flex:1}#bn{order:3;flex:1 0 100%;text-align:left}#lb{flex-direction:column}#qb{width:min(38vw,24vh)}#bn{font-size:17px}.ln .say{font-size:.86em}}
+/* four in a row */
+#bg{position:absolute;inset:0;z-index:20;background:var(--b,#ffd23f);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;justify-items:center;gap:3vmin;padding:4vmin;box-sizing:border-box;overflow:hidden}
+#bg .hd{width:min(92%,74vh);aspect-ratio:200/220}#bg .hd .fc{width:100%;height:100%;background:none;border-radius:0}#bg .hd .fc>.av{left:0;top:0;width:100%;height:100%}#bg .hd .fc.lt{font-size:30vmin;border:6px solid #161214;border-radius:50%;background:#fff}
+#bg h2{margin:0;font:800 min(17vw,34vh)/.86 'Sofia Sans Extra Condensed',system-ui,sans-serif}#bg p{margin:.2em 0;font-size:min(6vw,8vh);font-weight:800;line-height:1}#bg ul{list-style:none;margin:0;padding:0;font-size:min(3.4vw,4.2vh);line-height:1.25}
+@media (orientation:portrait){#bg{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center}#bg .hd{width:62vw}#bg h2{font-size:38vw}#bg>div:last-child{text-align:center}#bg p{font-size:11vw}#bg ul{font-size:6vw}}
+/* judge */
+#jd{position:fixed;inset:0;margin:auto;width:min(620px,94vw);max-height:90dvh;height:fit-content;padding:18px;border:4px solid #161214;background:#fff;color:#161214;font-family:'Sofia Sans Condensed',system-ui,sans-serif;overflow-y:auto;box-sizing:border-box;touch-action:pan-y}#jd::backdrop{background:rgba(22,18,20,.55)}
+#jd header{display:flex;align-items:center;gap:14px;font-size:26px;font-weight:800}#jd header .fc{width:64px;font-size:30px}#jd header span:last-child{flex:1}#jd p{margin:10px 0;font-size:17px;font-weight:600}
+#jg{display:flex;flex-wrap:wrap;gap:8px}#jg button{min-height:44px;padding:0 13px;border:2.5px solid #161214;background:#fff}#jg button.on{background:#ffd23f}#jg button.on::after{content:'  \2715'}
+#jf{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}#jf button{flex:1;min-height:50px;border:2.5px solid #161214;background:#fff;white-space:nowrap;padding:0 14px}#jf .bad{background:#f4502f;color:#fff}#jf .ok{background:#161214;color:#fff}
+.dom .ln,.dom #lg>div{cursor:pointer}
+#rm{flex:none;display:flex;gap:10px;flex-wrap:wrap}#rm button{min-height:40px;padding:0 14px;border:2.5px dashed #161214;background:none}

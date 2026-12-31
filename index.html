@@ -194,7 +194,7 @@ const IDEAS={
 '':['Einhver öskrar','Dansatriði','Einhver ber að ofan','Forsetinn og Björn','Túristi í veseni','Hvalveiðar','Paul Watson','Laufey','Bláa lónið er „svindl“','Gugga og Drake','Kaleo á Þingvöllum','Já-fólkið','Netárás','PISA','Tenerife','Skot á RÚV','Air China','Jólagaul kjólasala','Hallalaus fjárlög','Ungfrú Ísland','Reynisfjara að hverfa','Icelandair kaupir í Play','Eldgos','Einhver grætur','Gufubað','Harry Styles']};
 const ALL=[...new Set(Object.values(IDEAS).flat())];
 const LINES=[];for(let r=0;r<5;r++)for(let c=0;c<5;c++)for(const[a,b]of[[0,1],[1,0],[1,1],[1,-1]]){const R=r+a*3,C=c+b*3;if(R<5&&C>=0&&C<5)LINES.push([0,1,2,3].map(i=>(r+a*i)*5+c+b*i))}
-const clock=t=>new Date(t).toLocaleTimeString('is-IS',{hour:'2-digit',minute:'2-digit',timeZone:'Atlantic/Reykjavik'});
+const clock=t=>new Date(t).toISOString().slice(11,16); // Iceland is on UTC all year
 const rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
 const mem={},store={get(k){try{const v=localStorage.getItem('skp:'+k);return v?JSON.parse(v):mem[k]}catch{return mem[k]}},set(k,v){mem[k]=v;try{localStorage.setItem('skp:'+k,JSON.stringify(v))}catch{}},del(k){delete mem[k];try{localStorage.removeItem('skp:'+k)}catch{}}};
 

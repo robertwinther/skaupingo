@@ -5,7 +5,7 @@ const HUES = ['#f2c14e', '#f59bbd', '#6ec6a6', '#7db6e8', '#ffffff', '#b79ceb'];
 function face(d, cls = '', tag = 'span') { const f = AV.face(d.av, cls, tag); if (f) return f; const e = el(tag, { className: 'fc lt ' + cls, textContent: [...d.name][0].toUpperCase() }); e.style.setProperty('--b', HUES[d.seed % HUES.length]); return e; }
 const hue = d => AV.all[d.av]?.bg || HUES[d.seed % HUES.length];
 const players = () => X.ranked().filter(d => X.filled(d) || X.count(d) || d === X.me);
-const score = d => d.bingo ? 'Bingó ' + X.clock(d.bingo) : X.count(d) + (X.one(X.count(d)) ? ' reitur' : ' reitir');
+const score = d => (X.wins(d).length ? 'Bingó, ' : '') + X.pts(d) + ' stig';
 
 /* ---------- your face ---------- */
 let fk = '', had = 0;
@@ -41,4 +41,7 @@ function paint() { if (!BOARD) mine(); const t = ended(), d = $('cer');
 window.SKP_X = { paint, face, hue, players, score, ended, ceremony, END, el }; setInterval(paint, 4000); paint();
 if ($('m-tv')) $('m-tv').onclick = () => window.open(location.pathname.replace(/[^/]*$/, '') + 'skjar.html#' + X.room, '_blank');
 if ($('m-rank')) $('m-rank').onclick = async () => { await X.shut($('menu')); X.openRank(); };
+/* a phone that has the page open fetches a new version by itself, when nobody is typing or celebrating */
+const fresh = async () => { if (!window.SKP_V || document.visibilityState !== 'visible') return; try { const v = (await (await fetch(location.pathname + '?t=' + Date.now(), { cache: 'no-store' })).text()).match(/SKP_V="(\w+)"/)?.[1]; const go = () => { if (document.querySelector('dialog[open]') || document.activeElement?.tagName === 'INPUT' && document.activeElement.value) return setTimeout(go, 5000); location.reload(); }; if (v && v !== window.SKP_V && X.store.get('v') !== v) { X.store.set('v', v); go(); } } catch {} };
+setInterval(fresh, 120000); document.addEventListener('visibilitychange', fresh);
 })();

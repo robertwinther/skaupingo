@@ -82,6 +82,7 @@ const css = `
 [data-t=sviss] #cg .board{width:calc(100% + 10px)}
 [data-t=sviss] .c:nth-child(5n+1) .bg{left:5px}
 [data-t=sviss] .c:nth-child(5n) .bg{right:5px}
+[data-t=sviss] .grid::before{content:'';position:absolute;inset:0 0 -1px;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(10,10,10,.17) 0 1px,transparent 1px 20%);clip-path:inset(0 0 0 3px)}
 [data-t=sviss] .grid::after{content:'';position:absolute;left:5px;right:5px;bottom:-1px;height:1px;background:var(--ink)}
 [data-t=sviss] .c{text-align:left}
 [data-t=sviss] .c .bg{border-top:1px solid var(--ink);transform-origin:0 0}

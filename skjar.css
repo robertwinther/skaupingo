@@ -38,3 +38,4 @@ body{background:#f4502f!important}#stage,.tint,#layer>dialog:not(#jd){visibility
 #jf{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}#jf button{flex:1;min-height:50px;border:2.5px solid #161214;background:#fff;white-space:nowrap;padding:0 14px}#jf .bad{background:#f4502f;color:#fff}#jf .ok{background:#161214;color:#fff}
 .dom .ln,.dom #lg>div{cursor:pointer}
 #rm{flex:none;display:flex;gap:10px;flex-wrap:wrap}#rm button{min-height:40px;padding:0 14px;border:2.5px dashed #161214;background:none}
+.ln .nm b{min-width:2.2em}.ln .nm i{flex:none}@media (max-width:1100px){.ln .nm u{font-size:.45em;padding:.2em .35em;border-width:2px}}@media (orientation:portrait){#bg h2{font-size:31vw}}

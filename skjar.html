@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=overlays-content">
+<title>SKAUPINGO</title>
+<meta name="description" content="Bingó yfir Áramótaskaupinu. Giskaðu, stimplaðu og öskraðu.">
+<meta property="og:title" content="SKAUPINGO">
+<meta property="og:description" content="Bingó yfir Áramótaskaupinu. Opnaðu, skrifaðu nafnið þitt og byrjaðu að giska.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c8202f'/%3E%3Cpath d='M16 4l3.500 8.500L28 16l-8.500 3.500L16 28l-3.500-8.500L4 16l8.500-3.500z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;family=Barlow+Condensed:wght@700;900&amp;family=Barlow+Semi+Condensed:wght@600;700&amp;family=Chango&amp;family=Fira+Sans+Condensed:wght@500;700;800&amp;family=Fredoka:wght@600;700&amp;family=Gupter:wght@500;700&amp;family=Instrument+Sans:wght@500;600;700&amp;family=Inter+Tight:wght@500;600;700&amp;family=Jost:wght@500;600;700&amp;family=Mea+Culpa&amp;family=Old+Standard+TT:wght@700&amp;family=Pinyon+Script&amp;family=Rammetto+One&amp;family=Shrikhand&amp;family=Sofia+Sans+Condensed:wght@600;700;800&amp;family=Sofia+Sans+Extra+Condensed:wght@800&amp;family=Sofia+Sans+Semi+Condensed:wght@600;700;800&amp;family=Viaoda+Libre&amp;display=swap">
+<link rel="stylesheet" href="core.css?v=b7">
+<link rel="stylesheet" href="extra.css?v=b7">
+<link rel="stylesheet" href="skjar.css?v=b7">
+</head>
+<body>
+<div id="stage">
+<div id="decor" aria-hidden="true"></div>
+
+<div id="app" hidden>
+<header id="top">
+<button class="pill" id="styleb" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.600-2.100-.5-1.500.4-2.900 2-2.900H18a3 3 0 0 0 3-3.200C20.700 7.200 16.800 3 12 3Z"/><circle cx="7.500" cy="11" r=".8" fill="currentColor"/><circle cx="11" cy="7.300" r=".8" fill="currentColor"/><circle cx="15.800" cy="8.300" r=".8" fill="currentColor"/></svg><span>Stíll</span></button>
+<span id="tag" hidden></span>
+<button class="pill" id="menub" aria-haspopup="dialog" aria-label="Valmynd"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+<h1 class="logo" id="logo" aria-label="SKAUPINGO">SKAUPINGO</h1>
+
+<div class="board" id="board">
+<div class="grid" id="grid"></div>
+<form id="join" class="panel" hidden autocomplete="off">
+<label for="nm">Hvað heitirðu?</label>
+<input type="text" id="nm" maxlength="18" autocomplete="off" autocapitalize="words" enterkeyhint="go" placeholder="Nafnið þitt">
+<button class="btn" type="submit" id="go">Vera með</button>
+<button class="link" type="button" id="lost" hidden>Dastu út? Náðu í spjaldið þitt</button>
+</form>
+<div id="newroom" class="panel" hidden><p>Stofnaðu leik og sendu hinum linkinn.</p><button class="btn" id="mk">Stofna leik</button></div>
+</div>
+
+<footer id="bar">
+<div id="msg" aria-live="polite"></div>
+<div id="acts"></div>
+</footer>
+</div>
+
+</div>
+
+<div id="layer">
+<dialog class="sheet top" id="ed" aria-labelledby="edt"><form class="in" id="edf" autocomplete="off">
+<div class="hd"><h2 id="edt"></h2><span id="edn"></span></div>
+<input type="text" id="edi" maxlength="38" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" aria-labelledby="edt">
+<div class="row"><button type="button" class="btn alt" id="eds">Búið</button><button type="submit" class="btn">Næsti reitur</button></div>
+<button type="button" id="hintb">Vantar þig hugmynd?</button>
+</form></dialog>
+
+<dialog class="sheet" id="styles" aria-labelledby="stt"><div class="in"><div class="grab"></div><h2 id="stt">Veldu stíl</h2><div id="slist"></div></div></dialog>
+
+<dialog class="sheet" id="rank" aria-labelledby="rkt"><div class="in"><div class="grab"></div><div class="hd"><h2 id="rkt">Staðan</h2><span id="net"></span></div><ol id="rows"></ol></div></dialog>
+
+<dialog class="sheet" id="card" aria-labelledby="cn"><div class="in"><div class="grab"></div><h2 id="cn"></h2><div id="cg"></div><p id="ch"></p></div></dialog>
+
+<dialog class="sheet" id="menu" aria-label="Valmynd"><div class="in"><div class="grab"></div>
+<button class="item" id="m-rank">Staðan</button>
+<button class="item" id="m-tv">Stigatafla á skjá</button>
+<button class="item" id="m-inv">Bjóða fleirum</button>
+<button class="item" id="m-mug">Skipta um karakter</button>
+<button class="item" id="m-cheat">Svindlblað</button>
+<button class="item" id="m-rules">Leikreglur</button>
+<button class="item" id="m-snd"></button>
+<button class="item" id="m-try"></button>
+<button class="item" id="m-quit">Hætta í leik</button>
+</div></dialog>
+
+<dialog class="sheet" id="mug" aria-labelledby="mgt"><div class="in"><div class="grab"></div><h2 id="mgt">Veldu karakter</h2><div id="gfaces" class="faces"></div><button class="btn" type="button" id="gok">Áfram</button></div></dialog>
+
+<dialog class="sheet" id="cheat" aria-labelledby="cht"><div class="in"><div class="grab"></div><h2 id="cht">Svindlblað</h2><div id="wall"></div></div></dialog>
+
+<dialog class="sheet" id="rules" aria-labelledby="rt"><div class="in"><div class="grab"></div><h2 id="rt">Leikreglur</h2><ol id="rl">
+<li>Skrifaðu spá í alla 25 reitina fyrir 22:30. Þá læsist spjaldið.</li>
+<li>Engar loðnar spár. „Veðrið“ dugar ekki, „minkarnir“ dugar.</li>
+<li>Ýttu á reitinn þegar spáin birtist í Skaupinu. Ýttu aftur til að taka það til baka.</li>
+<li>Fjórir í röð er bingó, líka á ská. Það gildir bara ef þú öskrar.</li>
+<li>Trúirðu ekki einhverjum? Opnaðu spjaldið í stöðunni og ýttu á reitinn. Amma sker úr.</li>
+<li>Nær enginn bingó? Þá vinnur sá sem er með flesta reiti.</li>
+</ol></div></dialog>
+
+<dialog class="sheet" id="share" aria-labelledby="sh"><div class="in"><div class="grab"></div><h2 id="sh">Bjóða fleirum</h2><p>Skannaðu með myndavélinni eða sendu linkinn. Virkar á Wi-Fi og 4G.</p><div id="qr"></div><p id="url"></p><div class="row"><button class="btn alt" id="ns">Senda</button><button class="btn" id="cp">Afrita link</button></div></div></dialog>
+
+<dialog class="sheet" id="back" aria-labelledby="bk"><div class="in"><div class="grab"></div><h2 id="bk">Hver ert þú?</h2><div id="who"></div></div></dialog>
+
+<dialog id="party"><div id="pdecor" aria-hidden="true"></div><div class="in"><h2 id="pt"></h2><p id="pw"></p><ul id="pl"></ul><div id="pb"></div></div></dialog>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="toast" role="status"><span id="tt"></span></div>
+</div>
+<div id="sname" aria-hidden="true"></div>
+<label id="hap" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>
+<noscript>Kveiktu á JavaScript til að spila.</noscript>
+<script>window.SKP_BOARD = 1; window.SKP_LIST = ["sviss"];</script>
+<script>window.SKP_V="b7"</script>
+<script src="hyph.js?v=b7"></script>
+<script src="words.js?v=b7"></script>
+<script src="av1.js?v=b7"></script>
+<script src="av2.js?v=b7"></script>
+<script src="core.js?v=b7"></script>
+<script src="extra.js?v=b7"></script>
+<script src="skjar.js?v=b7"></script>
+</body>
+</html>

@@ -125,7 +125,7 @@ SKP.theme({
     if (calm) return; const at = cells.map(c => +c.dataset.i), all = [...grid.children];
     /* a turn runs out from the line through the whole board, every other square the other way */
     all.forEach((b, i) => { if (at.includes(i)) return; const q = Math.min(...at.map(j => Math.hypot(i % 5 - j % 5, (i / 5 | 0) - (j / 5 | 0)))); turn(spring, b, (i % 2 ? 90 : -90), { stiffness: 90, damping: 13, delay: 260 + q * 90 }); });
-    cells.forEach((b, k) => { tock(sfx, [392, 494, 587, 784][k], .15, k * .09);
+    cells.forEach((b, k) => { tock(sfx, [392, 494, 587, 784, 988][k], .15, k * .09);
       spring(cv(b), [{ transform: 'rotate(-180deg) scale(.86)' }, { transform: 'rotate(0deg) scale(1)' }], { stiffness: 70, damping: 11, delay: 40 });
       b.querySelectorAll('.mk svg').forEach((s, n) => spring(s, [{ transform: s.style.transform + ` rotate(${n ? -180 : 180}deg) scale(.9)` }, { transform: s.style.transform + ' rotate(0deg) scale(1)' }], { stiffness: 70, damping: 11, delay: 40 })); });
     swipe(sfx, false, .1); tock(sfx, 392, .12, .5); tock(sfx, 784, .09, .5);

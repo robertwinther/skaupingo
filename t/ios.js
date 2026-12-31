@@ -83,6 +83,9 @@ const G = {
   rules: row('#8e8e93', '<path d="M8.500 9h.01M8.500 14.500h.01M8.500 20h.01M12.500 9h8M12.500 14.500h8M12.500 20h8"/>'),
   snd: row('#ff2d55', '<path d="M7 12.300v4.400h2.800l4 3.600V8.700l-4 3.600zM17.300 11.600a4.200 4.200 0 0 1 0 5.800M20 9a7.900 7.900 0 0 1 0 11"/>'),
   try: row('#5856d6', '<path d="M11 8.700v11.600l9.500-5.800z" fill="#fff"/>'),
+  rank: row('#ff9500', '<path d="M7.500 21.500v-6h4.500v6M12 21.500v-13h5v13M17 21.500v-8h4.500v8"/>'),
+  tv: row('#1c1c1e', '<rect x="6.500" y="8" width="16" height="10.500" rx="1.500"/><path d="M11 22h7"/>'),
+  mug: row('#34c759', '<circle cx="14.500" cy="14.500" r="7.500"/><path d="M12 13h.01M17 13h.01M11.500 17c1.700 1.900 4.300 1.900 6 0"/>'),
   chev: uri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 13"><path d="M1.200 1.200L6.500 6.500l-5.300 5.300" fill="none" stroke="#c4c4c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
   back: uri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 21"><path d="M10.300 1.700L1.700 10.500l8.600 8.800" fill="none" stroke="${B}" stroke-width="2.700" stroke-linecap="round" stroke-linejoin="round"/></svg>`),
   more: uri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="${B}" stroke-width="1.700"/><g fill="${B}"><circle cx="7.500" cy="12" r="1.400"/><circle cx="12" cy="12" r="1.400"/><circle cx="16.500" cy="12" r="1.400"/></g></svg>`)
@@ -204,7 +207,7 @@ ${t} #menu .in{gap:0}${t} #menu .grab{margin-bottom:8px}
 ${t} .item,${t} .item:last-child{position:relative;min-height:52px;font-size:17px;line-height:22px;font-weight:400;letter-spacing:-.012em;border:0;color:#000;padding:0 34px 0 60px;background:var(--gi) 16px center/29px 29px no-repeat,${G.chev} right 16px center/8px 13px no-repeat #fff}
 ${t} .item+.item::before{content:'';position:absolute;left:60px;right:0;top:0;height:.5px;background:${HL}}
 ${t} #m-inv{--gi:${G.inv}}${t} #m-cheat{--gi:${G.cheat}}${t} #m-rules{--gi:${G.rules}}${t} #m-snd{--gi:${G.snd};background-size:29px 29px,0 0}${t} #m-try{--gi:${G.try}}
-${t} #m-inv,${t} #m-inv[hidden]+.item{border-radius:10px 10px 0 0}${t} #m-try,${t} #m-snd:has(+[hidden]){border-radius:0 0 10px 10px}
+${t} #m-rank{--gi:${G.rank};border-radius:10px 10px 0 0}${t} #m-tv{--gi:${G.tv}}${t} #m-mug{--gi:${G.mug}}${t} #m-try,${t} #m-snd:has(+[hidden]){border-radius:0 0 10px 10px}
 ${t} .item#m-quit{background:#fff;color:#d70015;text-align:center;padding:0;border-radius:10px;margin-top:20px}${t} #m-quit::before{display:none}
 ${t} .item.pressing,${t} .item#m-quit.pressing{background-color:#d1d1d6}
 ${t} #wall{gap:8px;justify-content:flex-start}

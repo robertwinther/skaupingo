@@ -13,7 +13,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c8202f'/%3E%3Cpath d='M16 4l3.500 8.500L28 16l-8.500 3.500L16 28l-3.500-8.500L4 16l8.500-3.500z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&amp;family=Barlow+Condensed:wght@700;900&amp;family=Barlow+Semi+Condensed:wght@600;700&amp;family=Chango&amp;family=Fira+Sans+Condensed:wght@500;700;800&amp;family=Fredoka:wght@600;700&amp;family=Gupter:wght@500;700&amp;family=Instrument+Sans:wght@500;600;700&amp;family=Inter+Tight:wght@500;600;700&amp;family=Jost:wght@500;600;700&amp;family=Mea+Culpa&amp;family=Old+Standard+TT:wght@700&amp;family=Pinyon+Script&amp;family=Rammetto+One&amp;family=Shrikhand&amp;family=Sofia+Sans+Condensed:wght@600;700;800&amp;family=Sofia+Sans+Extra+Condensed:wght@800&amp;family=Sofia+Sans+Semi+Condensed:wght@600;700;800&amp;family=Viaoda+Libre&amp;display=swap">
-<link rel="stylesheet" href="core.css?v=b6">
+<link rel="stylesheet" href="core.css?v=b7">
+<link rel="stylesheet" href="extra.css?v=b7">
 </head>
 <body>
 <div id="stage">
@@ -61,8 +62,10 @@
 <dialog class="sheet" id="card" aria-labelledby="cn"><div class="in"><div class="grab"></div><h2 id="cn"></h2><div id="cg"></div><p id="ch"></p></div></dialog>
 
 <dialog class="sheet" id="menu" aria-label="Valmynd"><div class="in"><div class="grab"></div>
+<button class="item" id="m-rank">Staðan</button>
+<button class="item" id="m-tv">Stigatafla á skjá</button>
 <button class="item" id="m-inv">Bjóða fleirum</button>
-<button class="item" id="m-mug">Andlit</button>
+<button class="item" id="m-mug">Skipta um karakter</button>
 <button class="item" id="m-cheat">Svindlblað</button>
 <button class="item" id="m-rules">Leikreglur</button>
 <button class="item" id="m-snd"></button>
@@ -70,7 +73,7 @@
 <button class="item" id="m-quit">Hætta í leik</button>
 </div></dialog>
 
-<dialog class="sheet" id="mug" aria-label="Andlit"><div class="in"><div class="grab"></div><div id="gfaces" class="faces"></div><button class="btn" type="button" id="gok">Áfram</button></div></dialog>
+<dialog class="sheet" id="mug" aria-labelledby="mgt"><div class="in"><div class="grab"></div><h2 id="mgt">Veldu karakter</h2><div id="gfaces" class="faces"></div><button class="btn" type="button" id="gok">Áfram</button></div></dialog>
 
 <dialog class="sheet" id="cheat" aria-labelledby="cht"><div class="in"><div class="grab"></div><h2 id="cht">Svindlblað</h2><div id="wall"></div></div></dialog>
 
@@ -95,11 +98,12 @@
 <div id="sname" aria-hidden="true"></div>
 <label id="hap" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>
 <noscript>Kveiktu á JavaScript til að spila.</noscript>
-<script>window.SKP_V="b6"</script>
-<script src="hyph.js?v=b6"></script>
-<script src="words.js?v=b6"></script>
-<script src="av1.js?v=b6"></script>
-<script src="av2.js?v=b6"></script>
-<script src="core.js?v=b6"></script>
+<script>window.SKP_V="b7"</script>
+<script src="hyph.js?v=b7"></script>
+<script src="words.js?v=b7"></script>
+<script src="av1.js?v=b7"></script>
+<script src="av2.js?v=b7"></script>
+<script src="core.js?v=b7"></script>
+<script src="extra.js?v=b7"></script>
 </body>
 </html>

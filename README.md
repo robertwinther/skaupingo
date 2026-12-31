@@ -1,0 +1,2 @@
+# skaupingo
+Bingó yfir Áramótaskaupinu
